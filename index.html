@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Form Three Civics Examination | Tanzania Ordinary Level</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #eef2f5;
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            padding: 2rem 1rem;
+            color: #1e2a36;
+        }
+
+        /* exam paper container */
+        .exam-paper {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.15);
+            border-radius: 12px;
+            padding: 2rem 2rem 2.5rem;
+            transition: all 0.2s;
+        }
+
+        /* header styles */
+        .exam-header {
+            text-align: center;
+            border-bottom: 3px solid #1e6f5c;
+            padding-bottom: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .exam-header h1 {
+            font-size: 1.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #1e4a3b;
+            font-weight: 700;
+        }
+
+        .exam-header h2 {
+            font-size: 1.2rem;
+            font-weight: 500;
+            margin-top: 0.3rem;
+            color: #2c6e5c;
+        }
+
+        .exam-info {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            background: #f8fafc;
+            padding: 0.8rem 1.2rem;
+            border-radius: 14px;
+            margin: 1.2rem 0 1.8rem;
+            font-weight: 500;
+            border: 1px solid #dce5ec;
+        }
+
+        /* section styling */
+        .section {
+            margin-bottom: 2.2rem;
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }
+
+        .section-title {
+            background: #f0f3f8;
+            padding: 0.6rem 1rem;
+            border-left: 6px solid #1e6f5c;
+            font-weight: 700;
+            font-size: 1.3rem;
+            margin-bottom: 1.2rem;
+            color: #1e4a3b;
+        }
+
+        .sub-section {
+            margin: 1rem 0 1.5rem 0;
+        }
+
+        .question-block {
+            margin-bottom: 1.5rem;
+        }
+
+        .question-text {
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .q-num {
+            background: #1e6f5c;
+            color: white;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .options {
+            margin-left: 2rem;
+            margin-top: 0.25rem;
+            list-style: none;
+        }
+
+        .options li {
+            margin: 0.3rem 0;
+        }
+
+        /* matching table style */
+        .matching-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin: 1rem 0;
+        }
+        .matching-col {
+            flex: 1;
+            min-width: 200px;
+        }
+        .match-list {
+            list-style: none;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 0.8rem;
+            background: #fefefe;
+        }
+        .match-list li {
+            padding: 0.5rem;
+            border-bottom: 1px dashed #e9edf2;
+            font-family: monospace;
+        }
+        .match-list li:last-child {
+            border-bottom: none;
+        }
+
+        .essay-box {
+            margin: 1rem 0 1.5rem;
+            padding-left: 0.5rem;
+        }
+
+        hr.dashed {
+            margin: 0.8rem 0;
+            border: 0;
+            border-top: 1px dashed #cbd5e1;
+        }
+
+        .instruction {
+            font-style: italic;
+            color: #2c6e5c;
+            font-weight: 500;
+            margin-bottom: 0.8rem;
+            background: #eef6f3;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            display: inline-block;
+        }
+
+        footer {
+            margin-top: 2rem;
+            text-align: center;
+            font-size: 0.75rem;
+            border-top: 1px solid #dce5ec;
+            padding-top: 1rem;
+            color: #4f6f7f;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+                margin: 0;
+            }
+            .exam-paper {
+                box-shadow: none;
+                padding: 0.8rem;
+                max-width: 100%;
+            }
+            .section-title {
+                background: #f0f0f0;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .q-num {
+                background: #1e6f5c;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .exam-info {
+                border: 1px solid #aaa;
+            }
+        }
+
+        .answer-space {
+            margin-top: 0.3rem;
+            border-bottom: 1px dotted #b9cddf;
+            min-height: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+<div class="exam-paper">
+    <div class="exam-header">
+        <h1>THE UNITED REPUBLIC OF TANZANIA</h1>
+        <h2>MINISTRY OF EDUCATION, SCIENCE AND TECHNOLOGY</h2>
+        <h2 style="font-size: 1.3rem; margin-top: 0.2rem;">ORDINARY LEVEL SECONDARY EDUCATION EXAMINATION</h2>
+        <h3 style="margin-top: 0.8rem; color: #1f5e4d;">CIVICS (FORM ONE – THREE)</h3>
+        <p style="margin-top: 0.5rem;"><strong>Time: 2:30 Hours</strong> &nbsp;|&nbsp; <strong>Total Marks: 100</strong></p>
+        <div class="exam-info">
+            <span>📌 INSTRUCTIONS: </span>
+            <span>1. This paper consists of sections A, B and C.</span>
+            <span>2. Answer all questions in sections A and B, and any THREE questions from section C.</span>
+            <span>3. Write your answers in the answer booklet provided.</span>
+            <span>4. Cellular phones and unauthorized materials are not allowed.</span>
+        </div>
+    </div>
+
+    <!-- ================= SECTION A: OBJECTIVE ================= -->
+    <div class="section">
+        <div class="section-title">SECTION A (40 Marks)</div>
+        <div class="instruction">Answer ALL questions in this section.</div>
+
+        <!-- Subsection: Multiple Choice (10 Qs) -->
+        <div class="sub-section">
+            <h4 style="margin-bottom: 0.5rem;">PART I: MULTIPLE CHOICE (20 Marks)</h4>
+            <p style="margin-bottom: 0.8rem; font-size: 0.85rem;">For each of the following questions, choose the correct answer and write its letter.</p>
+            
+            <div class="question-block">
+                <div class="question-text"><span class="q-num">1</span> Which of the following is the supreme law of the land in Tanzania?</div>
+                <ul class="options">
+                    <li>A) The Local Government Act</li>
+                    <li>B) The Penal Code</li>
+                    <li>C) The Constitution of the United Republic of Tanzania</li>
+                    <li>D) The National Education Policy</li>
+                </ul>
+                <div class="answer-space">Answer: .............</div>
+            </div>
+            <div class="question-block">
+                <div class="question-text"><span class="q-num">2</span> The principle of “Rule of Law” means that:</div>
+                <ul class="options">
+                    <li>A) The President is above the law</li>
+                    <li>B) Everyone is subject to the law, including leaders</li>
+                    <li>C) Only citizens must obey the law</li>
+                    <li>D) Parliament can ignore the constitution</li>
+                </ul>
+                <div class="answer-space">Answer: .............</div>
+            </div>
+            <div class="question-block">
+                <div class="question-text"><span class="q-num">3</span> Which of the following is NOT a characteristic of a democratic system?</div>
+                <ul class="options">
+                    <li>A) Free and fair elections</li>
+                    <li>B) Respect for human rights</li>
+                    <li>C) One-party rule without opposition</li>
+                    <li>D) Separation of powers</li>
+                </ul>
+                <div class="answer-space">Answer: .............</div>
+            </div>
+            <div class="question-block">
+                <div class="question-text"><span class="q-num">4</span> The organ of the United Nations responsible for maintaining international peace and security is:</div>
+                <ul class="options">
+                    <li>A) The General Assembly</li>
+                    <li>B) The International Court of Justice</li>
+                    <li>C) The Security Council</li>
+                    <li>D) The Secretariat</li>
+                </ul>
+                <div class="answer-space">Answer: .............</div>
+            </div>
+            <div class="question-block">
+                <div class="question-text"><span class="q-num">5</span> A responsible citizen in Tanzania is expected to:</div>
+                <ul class="options">
+                    <li>A) Refuse to pay taxes</li>
+                    <li>B) Participate in community development activities</li>
+                    <li>C) Ignore environmental conservation</li>
+                    <li>D) Discriminate against others</li>
+                </ul>
+                <div class="answer-space">Answer: .............</div>
+            </div>
+            <div class="question-block">
+                <div class="question-text"><span class="q-num">6</span> Which of the following is a type of local government authority in Tanzania?</div>
+                <ul class="options">
+                    <li>A) The National Assembly</li>
+                    <li>B) The High Court</li>
+                    <li>C) District Council</li>
+                    <li>D) The Cabinet</li>
+                </ul>
+                <div class="answer-space">Answer: .............</div>
+            </div>
+            <div class="question-block">
+                <div class="question-text"><span class="q-num">7</span> The main function of the Executive branch in Tanzania is to:</div>
+                <ul class="options">
+                    <li>A) Make laws</li>
+                    <li>B) Interpret laws</li>
+                    <li>C) Implement and enforce laws</li>
+                    <li>D) Adjudicate disputes</li>
+                </ul>
+                <div class="answer-space">Answer: .............</div>
+            </div>
+            <div class="question-block">
+                <div class="question-text"><span class="q-num">8</span> Which of the following is a fundamental right guaranteed by the Tanzanian Constitution?</div>
+                <ul class="options">
+                    <li>A) Right to bribe officials</li>
+                    <li>B) Right to freedom of expression</li>
+                    <li>C) Right to discriminate based on ethnicity</li>
+                    <li>D) Right to overthrow the government</li>
+                </ul>
+                <div class="answer-space">Answer: .............</div>
+            </div>
+            <div class="question-block">
+                <div class="question-text"><span class="q-num">9</span> The national symbols of Tanzania include all EXCEPT:</div>
+                <ul class="options">
+                    <li>A) The national flag</li>
+                    <li>B) The national anthem</li>
+                    <li>C) The coat of arms</li>
+                    <li>D) The ruling party emblem</li>
+                </ul>
+                <div class="answer-space">Answer: .............</div>
+            </div>
+            <div class="question-block">
+                <div class="question-text"><span class="q-num">10</span> The idea of “Ujamaa” as promoted by Mwalimu Julius Nyerere emphasized:</div>
+                <ul class="options">
+                    <li>A) Individualism and competition</li>
+                    <li>B) Socialism and self-reliance</li>
+                    <li>C) Military dictatorship</li>
+                    <li>D) Colonial administration</li>
+                </ul>
+                <div class="answer-space">Answer: .............</div>
+            </div>
+        </div>
+
+        <!-- Subsection: Matching Items (6 items) -->
+        <div class="sub-section" style="margin-top: 2rem;">
+            <h4 style="margin-bottom: 0.5rem;">PART II: MATCHING ITEMS (20 Marks)</h4>
+            <p style="margin-bottom: 0.8rem;">Match the items in List A with the correct descriptions in List B. Write the letter of the correct answer.</p>
+            <div class="matching-grid">
+                <div class="matching-col">
+                    <strong>LIST A</strong>
+                    <ul class="match-list">
+                        <li>1. Parliament of Tanzania</li>
+                        <li>2. The Prime Minister</li>
+                        <li>3. Local Government</li>
+                        <li>4. Bill of Rights</li>
+                        <li>5. The Judiciary</li>
+                        <li>6. The Electoral Commission (NEC)</li>
+                    </ul>
+                </div>
+                <div class="matching-col">
+                    <strong>LIST B</strong>
+                    <ul class="match-list">
+                        <li>A. Head of government business in the National Assembly</li>
+                        <li>B. Organ responsible for conducting elections in Tanzania</li>
+                        <li>C. Chapter of the constitution protecting individual freedoms</li>
+                        <li>D. The law-making body of Tanzania (National Assembly)</li>
+                        <li>E. Village, ward and district councils that bring services closer to people</li>
+                        <li>F. Interprets the law and administers justice</li>
+                        <li>G. The body that appoints regional commissioners</li>
+                    </ul>
+                </div>
+            </div>
+            <div style="margin-top: 0.8rem;">
+                <strong>Answers:</strong><br>
+                1. ____ &nbsp;&nbsp; 2. ____ &nbsp;&nbsp; 3. ____ &nbsp;&nbsp; 4. ____ &nbsp;&nbsp; 5. ____ &nbsp;&nbsp; 6. ____
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= SECTION B: SHORT ANSWER QUESTIONS (6 Qs from different topics) ================= -->
+    <div class="section">
+        <div class="section-title">SECTION B (30 Marks)</div>
+        <div class="instruction">Answer ALL six questions. Each question carries 5 marks. Topics range from Form I to Form III.</div>
+        
+        <div class="essay-box">
+            <div class="question-text"><span class="q-num">1</span> (Form I: Introduction to Civics)</div>
+            <p>Define the term "Civics" and explain three importance of studying Civics in Tanzanian secondary schools.</p>
+            <div class="answer-space" style="min-height: 2rem;"></div>
+        </div>
+        <div class="essay-box">
+            <div class="question-text"><span class="q-num">2</span> (Form II: Democracy)</div>
+            <p>Briefly explain five principles of democracy as practiced in Tanzania.</p>
+            <div class="answer-space" style="min-height: 2rem;"></div>
+        </div>
+        <div class="essay-box">
+            <div class="question-text"><span class="q-num">3</span> (Form II: Human Rights)</div>
+            <p>Outline four responsibilities that a citizen must fulfill to enjoy their rights, and give one example of violation of children's rights.</p>
+            <div class="answer-space" style="min-height: 2rem;"></div>
+        </div>
+        <div class="essay-box">
+            <div class="question-text"><span class="q-num">4</span> (Form III: Work, Labour and Employment)</div>
+            <p>Mention three types of employment in Tanzania and discuss two challenges facing the labour force in the country.</p>
+            <div class="answer-space" style="min-height: 2rem;"></div>
+        </div>
+        <div class="essay-box">
+            <div class="question-text"><span class="q-num">5</span> (Form III: Local Government)</div>
+            <p>Describe the structure of local government authorities in Tanzania and state two functions of a village council.</p>
+            <div class="answer-space" style="min-height: 2rem;"></div>
+        </div>
+        <div class="essay-box">
+            <div class="question-text"><span class="q-num">6</span> (Form I: National Identity & Unity)</div>
+            <p>Explain the meaning of "national integration" and analyze three factors that promote national unity in Tanzania.</p>
+            <div class="answer-space" style="min-height: 2rem;"></div>
+        </div>
+    </div>
+
+    <!-- ================= SECTION C: ESSAY QUESTIONS (Any 3) ================= -->
+    <div class="section">
+        <div class="section-title">SECTION C (30 Marks)</div>
+        <div class="instruction">Answer any THREE questions from this section. Each question carries 10 marks.</div>
+        
+        <div class="essay-box">
+            <div class="question-text"><span class="q-num">1</span> (Topic: Citizenship & Constitution)</div>
+            <p>Discuss the process of acquiring Tanzanian citizenship by birth, descent, and registration. In your answer, mention two circumstances under which citizenship can be revoked according to the Constitution of Tanzania.</p>
+            <div style="margin-top: 1rem;"><em>(10 marks)</em></div>
+            <div class="answer-space" style="min-height: 3rem;"></div>
+        </div>
+        <div class="essay-box">
+            <div class="question-text"><span class="q-num">2</span> (Topic: Government Structure & Separation of Powers)</div>
+            <p>Analyze the three pillars of government in Tanzania (Executive, Legislature, Judiciary). Explain how the separation of powers promotes good governance and accountability.</p>
+            <div style="margin-top: 1rem;"><em>(10 marks)</em></div>
+            <div class="answer-space" style="min-height: 3rem;"></div>
+        </div>
+        <div class="essay-box">
+            <div class="question-text"><span class="q-num">3</span> (Topic: Globalization & Economic Development)</div>
+            <p>Define globalization and describe its positive and negative effects on Tanzania’s economy and culture. Suggest two strategies to minimize the negative impacts.</p>
+            <div style="margin-top: 1rem;"><em>(10 marks)</em></div>
+            <div class="answer-space" style="min-height: 3rem;"></div>
+        </div>
+        <div class="essay-box">
+            <div class="question-text"><span class="q-num">4</span> (Topic: Road Safety & Environmental Issues)</div>
+            <p>Explain the importance of road safety education to Tanzanian youth. Also, propose four measures that can reduce road accidents in urban areas.</p>
+            <div style="margin-top: 1rem;"><em>(10 marks)</em></div>
+            <div class="answer-space" style="min-height: 3rem;"></div>
+        </div>
+        <div class="essay-box">
+            <div class="question-text"><span class="q-num">5</span> (Topic: Civic Rights & Responsibilities)</div>
+            <p>“The right to vote comes with the duty to be an informed citizen.” Using examples from Tanzania, justify this statement and mention three consequences of voter apathy.</p>
+            <div style="margin-top: 1rem;"><em>(10 marks)</em></div>
+            <div class="answer-space" style="min-height: 3rem;"></div>
+        </div>
+    </div>
+
+    <!-- Footer: end of examination -->
+    <footer>
+        <p>© Tanzania Examinations Syndicate – Civics Ordinary Level (Form I-III) <br> 
+        “Integrity, Patriotism, and Responsibility”</p>
+        <p style="margin-top: 8px;">📝 This paper consists of 10 printed pages. Candidates must ensure all questions are answered in the answer booklet.</p>
+    </footer>
+</div>
+</body>
+</html>
